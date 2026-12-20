@@ -38,7 +38,7 @@ function taskSpecs(c,phase){let a=templates[phase].map(x=>[...x]);if(phase==='ch
 function newTasks(c){let n=0;return c.steps.flatMap(phase=>taskSpecs(c,phase).map(([title,team],i)=>{let t={id:id(),round:c.round,program:c.program,phase,title,team,assignee:'',status:'todo',due:'',note:'',evidence:'',updated:'',template:true,order:n++};t.due=dueFor(t,i);return t}))}
 // Production data is loaded from Apps Script only. No local demo database.
 // ตั้งค่าเพียงบรรทัดนี้: URL ของ Apps Script Web App ที่ลงท้ายด้วย /exec
-const GAS_URL = 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwRihM1c7XxB3i68o3MeVfEASg-pBBP1xgtRaFWK7ZSWx_sabqJ_o713zjWNbUV9FUwjQ/exec';
 let db={configs:[],tasks:[],teams:[]}, revision=0, user=null, token='', committed=null, busy=false, failedSnapshot=null;
 try{token=sessionStorage.getItem('aero-flow-session')||''}catch{}
 async function api(action,payload={}){
